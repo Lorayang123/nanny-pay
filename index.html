@@ -267,10 +267,14 @@ async function cloudPull(){
     const r=await fetch(API+'?op=state&t='+Date.now(),{cache:'no-store'});
     if(!r.ok)throw new Error('HTTP '+r.status);
     const d=await r.json();
-    if(d&&d.state&&d.state.days&&Number(d.rev||0)>CLOUD.rev){
+    const remoteOk=!!(d&&d.state&&d.state.days);
+    if(remoteOk&&Number(d.rev||0)>CLOUD.rev){
       S=cloudMerge(d.state);CLOUD.rev=Number(d.rev||0);
       try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){}
       render();if(ui.modal)renderModal();
+    }else if(!remoteOk&&canEdit()&&!DEMO){
+      CLOUD.rev=Math.max(CLOUD.rev,Number(d&&d.rev||0));
+      await cloudPush();
     }
     CLOUD.status='ok';
   }catch(e){CLOUD.status='err';}
