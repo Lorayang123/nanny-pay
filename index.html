@@ -283,7 +283,7 @@ async function cloudPull(){
   finally{CLOUD.pulling=false;}
 }
 async function cloudConfirm(rec){
-  if(!CLOUD.on)return;
+  if(!CLOUD.on||DEMO)return;
   const o=Object.assign({},rec);delete o.sign;delete o.sg;
   try{await fetch(API+'?op=confirm',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({rec:o})});}catch(e){}
 }
