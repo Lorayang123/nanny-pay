@@ -268,11 +268,13 @@ async function cloudPull(){
     if(!r.ok)throw new Error('HTTP '+r.status);
     const d=await r.json();
     const remoteOk=!!(d&&d.state&&d.state.days);
-    if(remoteOk&&Number(d.rev||0)>CLOUD.rev){
+    const localHas=Object.keys(S.days||{}).length>0||(S.confirms||[]).length>0;
+    const remoteHas=remoteOk&&Object.keys(d.state.days||{}).length>0;
+    if(remoteOk&&Number(d.rev||0)>CLOUD.rev&&!(localHas&&!remoteHas)){
       S=cloudMerge(d.state);CLOUD.rev=Number(d.rev||0);
       try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){}
       render();if(ui.modal)renderModal();
-    }else if(!remoteOk&&canEdit()&&!DEMO){
+    }else if(canEdit()&&!DEMO&&(!remoteOk||(localHas&&!remoteHas))){
       CLOUD.rev=Math.max(CLOUD.rev,Number(d&&d.rev||0));
       await cloudPush();
     }
@@ -284,6 +286,32 @@ async function cloudConfirm(rec){
   if(!CLOUD.on)return;
   const o=Object.assign({},rec);delete o.sign;delete o.sg;
   try{await fetch(API+'?op=confirm',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({rec:o})});}catch(e){}
+}
+/* 雇主端：轮询云端回执，阿姨一确认就能看到 */
+function msDate(v){const n=Number(v);if(!n)return '';const d=new Date(n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function msStamp(v){const n=Number(v);if(!n)return '';const d=new Date(n);return msDate(v)+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}
+async function cloudConfirmsSync(){
+  if(!CLOUD.on||!canEdit()||DEMO)return;
+  try{
+    const r=await fetch(API+'?op=confirms&t='+Date.now(),{cache:'no-store'});
+    if(!r.ok)return;
+    const d=await r.json();const items=(d&&d.items)||[];
+    let added=[];
+    items.forEach(it=>{
+      const id=String(it.id||'');if(!id)return;
+      if((S.confirms||[]).some(x=>x.id===id))return;
+      const m=/第(\d+)期\s*([\d-]+)~([\d-]+)/.exec(String(it.period||''));
+      const rec={id:id,idx:m?Number(m[1]):0,cy:m?m[2]:'',start:m?m[2]:'',end:m?m[3]:'',
+        work:Number(it.work||0),rest:Number(it.rest||0),hol:Number(it.hol||0),total:Number(it.total||0),
+        name:it.name||'',at:msStamp(it.at),imported:true,cloud:true};
+      S.confirms=(S.confirms||[]).concat(rec);added.push(rec);
+    });
+    if(added.length){
+      try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){}
+      render();if(ui.modal)renderModal();
+      added.forEach(rec=>toast('阿姨已确认：'+(rec.period||('第'+rec.idx+'期'))+' '+money(rec.total)));
+    }
+  }catch(e){}
 }
 
 
@@ -1170,7 +1198,7 @@ function handleIncoming(){
   if(role==='nanny'||role==='owner'){S.mode=role;S.roleChosen=true;try{save();}catch(e){}}
 })();
 render();
-if(CLOUD.on){cloudPull();setInterval(()=>cloudPull(),20000);}
+if(CLOUD.on){cloudPull().then(()=>cloudConfirmsSync());setInterval(()=>{cloudPull();cloudConfirmsSync();},20000);}
 (function(){
   const rec=handleIncoming();
   if(rec){
