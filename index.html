@@ -1,0 +1,1132 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>育儿嫂工资管家</title>
+<meta name="theme-color" content="#f6f2ec">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="工资管家">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#f6f2ec;--card:#fff;--ink:#2b2620;--muted:#8d8378;--line:#ece5da;
+  --brand:#e8734a;--brand2:#f2a06d;--gold:#c9963f;--green:#4f9d69;--amber:#c98a20;--blue:#587ba8;--red:#c25a3c;
+}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+.wrap{max-width:520px;margin:0 auto;padding:0 14px 100px}
+header{position:sticky;top:0;z-index:30;background:rgba(246,242,236,.94);backdrop-filter:blur(10px);padding:14px 0 8px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.title{font-size:18px;font-weight:700;letter-spacing:.2px}
+.title small{display:block;font-size:11px;font-weight:400;color:var(--muted);letter-spacing:0;margin-top:2px}
+.icon-btn{width:36px;height:36px;border-radius:12px;border:1px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;color:#6b6157;cursor:pointer}
+.hero{margin-top:6px;border-radius:20px;padding:18px;color:#fff;background:linear-gradient(135deg,#e8734a 0%,#f0975f 55%,#f0b071 100%);box-shadow:0 10px 24px rgba(212,116,74,.25);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-40px;top:-50px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.13)}
+.hero-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;opacity:.95}
+.pill{background:rgba(255,255,255,.22);padding:3px 10px;border-radius:20px;font-weight:600;backdrop-filter:blur(4px)}
+.hero-main{display:flex;justify-content:space-between;align-items:flex-end;margin:14px 0 12px;gap:10px;position:relative;z-index:1}
+.cd{display:flex;align-items:baseline;gap:5px}
+.cd b{font-size:40px;line-height:1;font-weight:800;letter-spacing:-1px}
+.cd span{font-size:12px;opacity:.92}
+.hero-amt{text-align:right}
+.hero-amt span{font-size:11px;opacity:.9;display:block}
+.hero-amt b{font-size:22px;font-weight:800;letter-spacing:-.5px}
+.bar{height:7px;border-radius:10px;background:rgba(255,255,255,.28);overflow:hidden;position:relative;z-index:1}
+.bar i{display:block;height:100%;border-radius:10px;background:#fff;transition:width .35s}
+.bar-info{display:flex;justify-content:space-between;font-size:11px;margin-top:7px;opacity:.95;gap:8px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 8px;text-align:center}
+.stat b{display:block;font-size:16px;font-weight:700;letter-spacing:-.3px}
+.stat span{font-size:10px;color:var(--muted)}
+.sec{margin-top:16px}
+.sec-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.sec-h h2{font-size:14px;margin:0;font-weight:700}
+.sec-h .hint{font-size:11px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+/* 日历 */
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.cal-head b{font-size:15px}
+.cal-nav{display:flex;gap:6px}
+.cal-nav button{width:30px;height:30px;border-radius:9px;border:1px solid var(--line);background:#fbf8f3;cursor:pointer;font-size:14px;color:#5f574e}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:5px}
+.week span{text-align:center;font-size:10px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.d{position:relative;aspect-ratio:1/1.12;border-radius:11px;border:1px solid #f0ebe2;background:#fdfbf8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;padding:2px;font-family:inherit;color:#3c352d;transition:transform .08s}
+.d:active{transform:scale(.95)}
+.d .dn{font-size:13px;font-weight:600;line-height:1.1}
+.d .tag{font-size:8px;line-height:1;padding:1px 3px;border-radius:3px;white-space:nowrap;max-width:100%;overflow:hidden}
+.d.rest{background:#fff5e3;border-color:#f1dcb4;color:#8f6417}
+.d.rest .tag{background:#f8e4bd;color:#8a5c0c}
+.d.hr{background:#fff5e3;border-color:#f1dcb4;color:#8f6417}
+.d.hr .tag{background:#f8e4bd;color:#8a5c0c}
+.d.hw{background:#ffe1d4;border-color:#f2b49c;color:#a8452a}
+.d.hw .tag{background:#fbd0bf;color:#9d3d23}
+.d.pay{box-shadow:inset 0 0 0 2px #e0a94a}
+.d.pay .dn:after{content:"·";color:#e0a94a}
+.d.off{opacity:.28;cursor:default}
+.d.paydot{position:absolute;right:3px;top:3px;font-size:8px}
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;font-size:10px;color:var(--muted)}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:4px;vertical-align:-1px;border:1px solid rgba(0,0,0,.05)}
+.dayinfo{margin-top:10px;padding:10px 12px;border-radius:12px;background:#fbf8f3;border:1px dashed #e6ddcf;font-size:12px;color:#5d544a;line-height:1.6}
+.dayinfo b{color:#312b24}
+/* 周期 */
+.cyc{border:1px solid var(--line);background:#fff;border-radius:16px;padding:13px 14px;margin-bottom:9px;cursor:pointer}
+.cyc-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cyc-idx{font-weight:700;font-size:14px}
+.cyc-idx small{font-weight:400;color:var(--muted);font-size:11px;margin-left:6px}
+.badge{font-size:10px;padding:2px 8px;border-radius:20px;font-weight:600;white-space:nowrap}
+.badge.active{background:#eaf4ec;color:#3f8757}
+.badge.due{background:#fdf0dc;color:#a8711b}
+.badge.paid{background:#eef0f3;color:#6a7480}
+.badge.plan{background:#eef3fb;color:#4c6b93}
+.cyc-mid{display:flex;justify-content:space-between;align-items:flex-end;margin-top:7px;gap:10px}
+.cyc-date{font-size:11px;color:var(--muted);line-height:1.5}
+.cyc-amt{text-align:right;font-size:17px;font-weight:700;letter-spacing:-.3px;white-space:nowrap}
+.cyc-sub{font-size:10px;color:var(--muted);font-weight:400;letter-spacing:0;white-space:nowrap}
+.detail{margin-top:12px;border-top:1px dashed var(--line);padding-top:11px;font-size:12px;color:#544b41;cursor:default}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+.kv span:first-child{color:var(--muted)}
+.chipline{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 6px}
+.chip{font-size:10px;background:#f7f2e9;border:1px solid #eee3d2;border-radius:6px;padding:1px 6px;color:#7a6a52}
+.chip.ot{background:#fdeee8;border-color:#f6cec0;color:#a8492c}
+.row-in{display:flex;align-items:center;gap:8px;margin-top:8px}
+.row-in label{font-size:11px;color:var(--muted);white-space:nowrap}
+.row-in input{flex:1;min-width:0;border:1px solid var(--line);border-radius:9px;padding:7px 9px;font-size:12px;background:#fdfbf8;color:var(--ink);font-family:inherit}
+.btn{border:0;border-radius:11px;padding:9px 14px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
+.btn.primary{background:linear-gradient(135deg,#e8734a,#ef9a5f);color:#fff;box-shadow:0 4px 12px rgba(212,116,74,.22)}
+.btn.ghost{background:#f8f4ed;color:#6d6255;border:1px solid var(--line)}
+.btn.green{background:#e9f4ec;color:#3f8757;border:1px solid #cfe6d6}
+.btn.sm{padding:7px 11px;font-size:12px;border-radius:9px}
+.btn:disabled{opacity:.55}
+.actions{display:flex;gap:8px;margin-top:12px}
+.actions .btn{flex:1}
+/* 设置 */
+.field{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #f4efe7}
+.field:last-child{border-bottom:0}
+.field label{font-size:13px}
+.field label small{display:block;font-size:10px;color:var(--muted);font-weight:400}
+.field input,.field select{border:1px solid var(--line);border-radius:9px;padding:7px 9px;font-size:13px;background:#fdfbf8;color:var(--ink);font-family:inherit;max-width:52%}
+.field .val{font-size:13px;font-weight:600;color:var(--brand)}
+.hol-item{display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px dashed #f2ece2;font-size:12px}
+.hol-item:last-child{border:0}
+.hol-item .x{color:#b9aea0;background:none;border:0;font-size:14px;cursor:pointer;padding:0 4px}
+.rules{font-size:12px;line-height:1.85;color:#544b41}
+.rules b{color:#2b2620}
+.rules ol{padding-left:18px;margin:4px 0}
+.rules li{margin-bottom:5px}
+.note{font-size:11px;color:var(--muted);line-height:1.6;margin-top:8px}
+/* 底部导航 */
+.tabbar{position:fixed;left:50%;transform:translateX(-50%);width:100%;max-width:520px;bottom:0;z-index:40;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;padding:7px 0 calc(7px + env(safe-area-inset-bottom))}
+.tabbar button{flex:1;background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:3px;color:#a2968a;font-size:10px;font-family:inherit;cursor:pointer}
+.tabbar button.on{color:var(--brand)}
+.tabbar svg{width:21px;height:21px}
+/* 弹层 */
+.overlay{position:fixed;inset:0;background:rgba(40,32,25,.42);z-index:60;display:flex;align-items:flex-end;justify-content:center;padding:0}
+.sheet{width:100%;max-width:520px;background:#fff;border-radius:20px 20px 0 0;padding:18px 16px calc(20px + env(safe-area-inset-bottom));max-height:86vh;overflow:auto;animation:up .22s ease}
+@keyframes up{from{transform:translateY(30px);opacity:.5}to{transform:none;opacity:1}}
+.sheet-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.sheet-h b{font-size:16px}
+.sheet-h button{background:#f4efe7;border:0;width:28px;height:28px;border-radius:50%;font-size:14px;color:#6d6255;cursor:pointer}
+.sub{font-size:11px;color:var(--muted);margin:-4px 0 12px}
+.saveview{position:fixed;inset:0;z-index:60;background:#1c1a18;display:flex;flex-direction:column;padding:14px 14px calc(18px + env(safe-area-inset-bottom))}
+.saveview-top{display:flex;align-items:center;justify-content:space-between;color:#fff;font-size:15px;padding:4px 2px 10px}
+.saveview-top button{background:rgba(255,255,255,.16);border:0;color:#fff;width:30px;height:30px;border-radius:50%;font-size:14px}
+.saveview-hint{color:#f0c9a8;font-size:13px;text-align:center;padding:0 8px 12px;line-height:1.5}
+.saveview-body{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;display:flex;align-items:flex-start;justify-content:center}
+.saveview-body img{width:100%;max-width:560px;border-radius:12px;display:block}
+.saveview-foot{color:#8d8378;font-size:11px;text-align:center;padding-top:10px}
+.demo-bar{margin:8px 0 2px;padding:8px 12px;border-radius:10px;background:#fff4e2;border:1px dashed #e8c9a0;color:#8a6a3c;font-size:12px;text-align:center}
+.toast{position:fixed;left:50%;bottom:88px;transform:translateX(-50%);background:rgba(43,38,32,.92);color:#fff;font-size:12px;padding:9px 14px;border-radius:20px;z-index:80;opacity:0;pointer-events:none;transition:opacity .2s;max-width:88%;text-align:center}
+.toast.show{opacity:1}
+/* 角色 / 确认 / 留痕 */
+.role{display:inline-flex;background:#eee7da;border-radius:20px;padding:2px}
+.role button{border:0;background:transparent;font:inherit;font-size:11px;color:#7a6b57;padding:4px 9px;border-radius:16px;cursor:pointer}
+.role button.on{background:#fff;color:#3c352d;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.nanny-note{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:#fff8ec;border:1px dashed #e8d3ab;font-size:12px;color:#8a6a2f;line-height:1.55}
+.cf{margin-top:10px}
+.cf-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.cf-amt{font-size:20px;font-weight:700}
+.cf-kv{display:flex;justify-content:space-between;font-size:12px;color:#6d6255;padding:3px 0}
+.cf-kv b{color:#3c352d;font-weight:600}
+.badge-ok{background:#e8f4ec;color:#3d7a52}
+.badge-wait{background:#fdf0e4;color:#a8703c}
+.sigbox{position:relative;border:1px dashed #ddd2c2;border-radius:12px;background:#fffdf9;height:150px;margin:8px 0 4px;touch-action:none;overflow:hidden}
+.sigbox canvas{width:100%;height:100%;display:block}
+.sighint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:12px;color:#c3b6a4;pointer-events:none}
+.logrow{display:flex;gap:8px;padding:8px 0;border-bottom:1px solid #f4efe7;font-size:12px}
+.logrow:last-child{border-bottom:0}
+.logtime{color:#a2958a;white-space:nowrap;font-variant-numeric:tabular-nums}
+.logbody{color:#4a423a;line-height:1.45}
+.empty{padding:16px;text-align:center;color:#a99d8f;font-size:12px}
+.receipt img{width:100%;border-radius:12px;border:1px solid var(--line);display:block}
+.codebox{width:100%;height:84px;font-size:11px;border:1px solid var(--line);border-radius:10px;padding:8px;background:#fdfbf8;font-family:ui-monospace,Menlo,monospace;resize:vertical}
+.mini-row{display:flex;gap:8px;margin-top:8px}
+.mini-row .btn{flex:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="title">育儿嫂工资管家<small id="hSub">2026-12-10 上户 · 26 天 / 期 · ¥10,000</small></div>
+    <div style="display:flex;align-items:center;gap:6px">
+      <span class="role" id="rolebar"></span>
+      <button class="icon-btn" id="addBtn" onclick="openRest()" title="记录休息日">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+    </div>
+  </header>
+  <div class="demo-bar" id="demoBar" style="display:none"></div>
+  <main id="main"></main>
+</div>
+<nav class="tabbar" id="tabbar"></nav>
+<div id="modal"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================= 基础工具 ================= */
+const pad=n=>String(n).padStart(2,'0');
+const toStr=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=s=>{const p=s.split('-').map(Number);return new Date(p[0],p[1]-1,p[2]);};
+const addDays=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return toStr(d);};
+const diffDays=(a,b)=>Math.round((parse(b)-parse(a))/86400000);
+function* eachDay(a,b){let d=parse(a),e=parse(b);while(d<=e){yield toStr(d);d.setDate(d.getDate()+1);}}
+const r2=n=>Math.round((n+Number.EPSILON)*100)/100;
+const money=n=>'¥'+Number(n||0).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const WD=['周日','周一','周二','周三','周四','周五','周六'];
+const WEEK_HEAD=['一','二','三','四','五','六','日'];
+const REAL_TODAY=toStr(new Date());
+const QP=(()=>{try{return new URLSearchParams(location.search);}catch(e){return new URLSearchParams('');}})();
+const HP=(()=>{try{return new URLSearchParams((location.hash||'').replace(/^#/,''));}catch(e){return new URLSearchParams('');}})();
+const _td=QP.get('today')||HP.get('today')||'';
+const SIMTODAY=/^\d{4}-\d{2}-\d{2}$/.test(_td)?_td:'';
+const DEMO=!!SIMTODAY;
+const TODAY=SIMTODAY||REAL_TODAY;
+
+/* ================= 默认数据（按合同） ================= */
+const DEFAULT_HOLIDAYS=[
+  {date:'2027-01-01',name:'元旦',mult:2},
+  {date:'2027-02-05',name:'除夕',mult:3},
+  {date:'2027-02-06',name:'初一',mult:3},
+  {date:'2027-02-07',name:'初二',mult:3},
+  {date:'2027-02-08',name:'初三',mult:3},
+  {date:'2027-04-05',name:'清明',mult:2},
+  {date:'2027-05-01',name:'劳动',mult:2},
+  {date:'2027-05-02',name:'劳动',mult:2},
+  {date:'2027-06-09',name:'端午',mult:2},
+  {date:'2027-09-15',name:'中秋',mult:2},
+  {date:'2027-10-01',name:'国庆',mult:2},
+  {date:'2027-10-02',name:'国庆',mult:2},
+  {date:'2027-10-03',name:'国庆',mult:2}
+];
+const LS=DEMO?'nanny_salary_demo_v1':'nanny_salary_v1';
+function defaults(){
+  return {v:3,mode:'owner',nannyName:'',startDate:'2026-12-10',endDate:'2027-12-06',cycleDays:26,salary:10000,
+          payRule:'next',days:{},holidays:DEFAULT_HOLIDAYS.map(h=>({...h})),meta:{},confirms:[],logs:[],pin:'7123',roleChosen:false};
+}
+const SNAP=(typeof window!=='undefined'&&window.__SNAPSHOT__)?window.__SNAPSHOT__:null;
+let S=(()=>{
+  if(SNAP){const st=Object.assign(defaults(),SNAP,{mode:'nanny',roleChosen:true,confirms:[],logs:[]});st.days=st.days||{};return st;}
+  try{const raw=localStorage.getItem(LS);
+  if(raw){const o=JSON.parse(raw);
+    const touched=Object.keys(o.days||{}).length>0||Object.keys(o.meta||{}).some(k=>o.meta[k]&&o.meta[k].paid);
+    if(!touched)return defaults();
+    const st=Object.assign(defaults(),o);
+    if(!o.v){st.payRule='next';st.v=2;}
+    if(st.pin==='1234')st.pin='7123';
+    return st;
+  }}catch(e){}return defaults();})();
+function save(){try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){}}
+
+const ui={tab:'calendar',month:TODAY.slice(0,7),selected:TODAY,open:null,modal:null,bulkFrom:TODAY,bulkTo:TODAY,cfStart:null,receiptId:null,receiptImg:null,receiptName:''};
+
+/* ================= 计算 ================= */
+function holMap(){const m={};S.holidays.forEach(h=>{m[h.date]=h;});return m;}
+function dayState(d,hm){
+  hm=hm||holMap();
+  const h=hm[d],ov=S.days[d];
+  if(h)return (ov==='work')?'holidayWork':'holidayRest';
+  return (ov==='rest')?'rest':'work';
+}
+function payDateFor(end){
+  if(S.payRule==='next')return addDays(end,1);
+  if(S.payRule==='m6'){const d=parse(end);const y=d.getFullYear(),m=d.getMonth()+2;const nd=new Date(y,m-1,6);return toStr(nd);}
+  return end;
+}
+function build(){
+  const hm=holMap(),daily=S.salary/S.cycleDays;
+  const cycles=[],info={};
+  let cur=null,count=0;
+  for(const d of eachDay(S.startDate,S.endDate)){
+    if(!cur)cur={idx:cycles.length+1,start:d,workDays:0,restDays:0,holidayRest:0,ot:0,otList:[],restList:[],holidayRestList:[],holidayWorkList:[]};
+    const st=dayState(d,hm);
+    if(st==='work'){cur.workDays++;count++;}
+    else if(st==='holidayWork'){cur.workDays++;count++;cur.holidayRest++;cur.holidayWorkList.push(d);}
+    else if(st==='rest'){cur.restDays++;cur.restList.push(d);}
+    else{cur.holidayRest++;cur.holidayRestList.push(d);}
+    if(st==='holidayWork'&&hm[d]){const ex=r2(daily*(hm[d].mult-1));cur.ot=r2(cur.ot+ex);cur.otList.push({date:d,name:hm[d].name,mult:hm[d].mult,extra:ex});}
+    info[d]={cycle:cur.idx,nth:cur.workDays,state:st};
+    if(count>=S.cycleDays){cur.end=d;cur.payDate=payDateFor(d);cycles.push(cur);cur=null;count=0;}
+  }
+  if(cur){cur.end=null;cur.payDate=null;cycles.push(cur);}
+  cycles.forEach(c=>{
+    c.meta=S.meta[c.start]||{};
+    c.total=r2(S.salary+c.ot+Number(c.meta.adjust||0));
+    c.calDays=diffDays(c.start,c.end||S.endDate)+1;
+  });
+  return {cycles,info,daily};
+}
+const DAY_LABEL={work:'上班',rest:'休息（周期顺延）',holidayRest:'法定节假日 · 带薪休（周期顺延）',holidayWork:'法定节假日 · 上班（计入 26 天）'};
+
+/* ================= 通用片段 ================= */
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._tm);t._tm=setTimeout(()=>t.classList.remove('show'),2200);}
+function statusOf(c){
+  if(c.meta.paid)return {t:'已发',c:'paid'};
+  if(!c.end)return {t:'进行中',c:'active'};
+  if(c.start>TODAY)return {t:'预计',c:'plan'};
+  if(c.end<TODAY)return {t:'待发放',c:'due'};
+  return {t:'进行中',c:'active'};
+}
+function currentCycle(cycles){
+  return cycles.find(c=>c.end&&TODAY>=c.start&&TODAY<=c.end)
+      || cycles.find(c=>!c.end)
+      || cycles.find(c=>!c.meta.paid)
+      || cycles[cycles.length-1];
+}
+function workDaysSoFar(c,info){
+  if(!c)return 0;
+  if(TODAY<c.start)return 0;
+  if(c.end&&TODAY>=c.end)return c.workDays;
+  let n=0;for(const d of eachDay(c.start,TODAY)){const st=info[d]?info[d].state:dayState(d);if(st==='work'||st==='holidayWork')n++;}
+  return Math.min(n,c.workDays);
+}
+
+/* ================= 角色 / 日志 ================= */
+function canEdit(){return S.mode!=='nanny';}
+function guardEdit(){if(!canEdit()){toast('阿姨查看模式只能看，不能改');return false;}return true;}
+function nowStamp(){const d=new Date();if(DEMO)return TODAY+' '+pad(d.getHours())+':'+pad(d.getMinutes());return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+' '+pad(d.getHours())+':'+pad(d.getMinutes());}
+function logIt(action,detail){
+  S.logs=S.logs||[];
+  S.logs.unshift({at:nowStamp(),actor:canEdit()?'雇主':'育儿嫂',action,detail:detail||''});
+  if(S.logs.length>400)S.logs.length=400;
+}
+function setMode(m){
+  if(m==='owner'&&S.mode==='nanny'){ui.modal='pin';renderModal();return;}
+  S.mode=m;S.roleChosen=true;
+  if(m==='nanny'&&ui.tab==='settings')ui.tab='calendar';
+  ui.modal=null;ui.receiptImg=null;
+  save();render();
+  toast(m==='nanny'?'已切换为阿姨查看模式':'已切换为雇主模式');
+}
+
+/* ================= 视图：日历 ================= */
+function viewCalendar(){
+  const {cycles,info,daily}=build();
+  const hm=holMap();
+  const paySet={},startSet={},endSet={};
+  cycles.forEach(c=>{if(c.payDate)paySet[c.payDate]=c;startSet[c.start]=c;if(c.end)endSet[c.end]=c;});
+  const [Y,M]=ui.month.split('-').map(Number);
+  const first=new Date(Y,M-1,1),days=new Date(Y,M,0).getDate(),offset=(first.getDay()+6)%7;
+  let cells='';
+  for(let i=0;i<offset;i++)cells+='<span></span>';
+  for(let day=1;day<=days;day++){
+    const ds=Y+'-'+pad(M)+'-'+pad(day);
+    const out=ds<S.startDate||ds>S.endDate;
+    const st=out?'off':dayState(ds,hm);
+    const h=hm[ds];
+    const isPay=!!paySet[ds];
+    const isStart=!!startSet[ds];
+    let tag='';
+    const isEnd=!!endSet[ds];
+    if(isPay)tag='<span class="tag" style="background:#f7e9cf;color:#96691f">发薪</span>';
+    else if(isEnd)tag='<span class="tag" style="background:#eee7da;color:#7a6b57">满'+(h?'·'+h.name:'')+'</span>';
+    else if(h)tag='<span class="tag">'+h.name+(st==='holidayWork'?' '+h.mult+'×':'')+'</span>';
+    else if(isStart)tag='<span class="tag" style="background:#f1ece3;color:#8b7f6d">起</span>';
+    const cls={work:'work',rest:'rest',holidayRest:'hr',holidayWork:'hw'}[st]||st;
+    cells+=`<button class="d ${cls}${isPay?' pay':''}" title="${ds} ${h?h.name:''}" onclick="onDay('${ds}')">
+      <span class="dn">${day}</span>${tag}</button>`;
+  }
+  const sel=ui.selected,si=info[sel],sh=hm[sel];
+  let selInfo='';
+  if(si){
+    selInfo=`<div class="dayinfo"><b>${sel.slice(5)} ${WD[parse(sel).getDay()]}</b> · ${DAY_LABEL[si.state]}
+      · 第 ${si.cycle} 期第 <b>${si.nth}</b> 天（计薪）${sh?`<br>法定节假日：<b>${sh.name}</b>，${si.state==='holidayWork'?'上班按 '+sh.mult+' 倍计，额外 +'+money(daily*(sh.mult-1))+'，同时计入 26 天':'这天不计入 26 天，满期与发薪日顺延一天；工资照发不扣款'}`:''}
+      <br><span style="color:#9b9082">点一下切换“上班 / 休息”，满期日与发薪日标签会立刻跟着变</span></div>`;
+  }
+  const cur=currentCycle(cycles);
+  const monthRest=Object.keys(S.days).filter(d=>d.startsWith(ui.month)&&dayState(d,hm)==='rest').length;
+  return `
+  <div class="card">
+    <div class="cal-head">
+      <b>${Y} 年 ${M} 月</b>
+      <div class="cal-nav">
+        <button onclick="moveMonth(-1)">‹</button>
+        <button onclick="moveMonth(1)">›</button>
+      </div>
+    </div>
+    <div class="week">${WEEK_HEAD.map(w=>`<span>${w}</span>`).join('')}</div>
+    <div class="grid">${cells}</div>
+    <div class="legend">
+      <span><i style="background:#fdfbf8"></i>上班</span>
+      <span><i style="background:#fff5e3;border-color:#f1dcb4"></i>休息</span>
+      <span><i style="background:#fff5e3;border-color:#f1dcb4"></i>法定假·休</span>
+      <span><i style="background:#ffe1d4;border-color:#f2b49c"></i>法定假·上班</span>
+      <span><i style="background:#fff;box-shadow:inset 0 0 0 2px #e0a94a"></i>发薪日</span>
+    </div>
+  </div>
+  ${selInfo}
+  ${cur?`<div class="card" style="padding:12px 13px">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;font-size:12px;color:#6d6255">
+      <span>第 <b>${cur.idx}</b> 期 · 已计 <b style="color:#3c352d">${workDaysSoFar(cur,info)}</b>/${S.cycleDays} 天</span>
+      <span>休息 ${cur.restDays} 天 · 法定假 ${cur.holidayRest} 天</span>
+    </div>
+    <div style="height:6px;border-radius:3px;background:#eee7da;margin:7px 0 6px;overflow:hidden">
+      <div style="height:100%;width:${Math.min(100,Math.round(workDaysSoFar(cur,info)/S.cycleDays*100))}%;background:#e8894f"></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;font-size:11px;color:#9b9082">
+      <span>满期 ${cur.end||'未满'}</span><span>发薪 ${cur.payDate||'—'}（次日早上）</span>
+    </div>
+    ${cur.restList.length?`<div style="margin-top:7px;font-size:11px;color:#9b9082">本期休息：${cur.restList.map(d=>`<span class="chip" style="margin:2px 3px 0 0">${d.slice(5)} <b style="cursor:pointer;color:#b06a45" onclick="clearDay('${d}')">✕</b></span>`).join('')}</div>`:''}
+  </div>`:''}
+  <div class="sec">
+    <div class="sec-h"><h2>本月概览</h2><span class="hint">${Y}-${pad(M)}</span></div>
+    <div class="stats">
+      <div class="stat"><b>${monthRest}</b><span>已记录休息</span></div>
+      <div class="stat"><b>${cur?cur.idx:'-'}</b><span>当前期次</span></div>
+      <div class="stat"><b>${cur&&cur.payDate?cur.payDate.slice(5):'—'}</b><span>下次发薪</span></div>
+    </div>
+    <div class="actions">
+      ${canEdit()?`<button class="btn primary" onclick="openRest()">记录休息日</button>
+      <button class="btn ghost" onclick="showCurrentReceipt()">本期回执图片</button>`:''}
+      <button class="btn ghost" onclick="exportICS()">导出发薪提醒</button>
+    </div>
+  </div>`;
+}
+
+/* ================= 视图：周期 ================= */
+function viewCycles(){
+  const {cycles,daily}=build();
+  if(!cycles.length)return '<div class="card">暂无数据</div>';
+  const paid=cycles.filter(c=>c.meta.paid).reduce((s,c)=>s+Number(c.meta.paidAmt||c.total),0);
+  const doneCycles=cycles.filter(c=>c.end&&c.end<TODAY);
+  const done=doneCycles.length;
+  const avg=done?Math.round(doneCycles.reduce((s,c)=>s+c.calDays,0)/done):0;
+  let html=`<div class="stats" style="margin-top:0">
+    <div class="stat"><b>${done}</b><span>已完成周期</span></div>
+    <div class="stat"><b>${money(paid).replace('.00','')}</b><span>累计已发</span></div>
+    <div class="stat"><b>${avg||'—'}${avg?' 天':''}</b><span>平均周期</span></div>
+  </div><div class="sec"><div class="sec-h"><h2>各期明细</h2><span class="hint">点击卡片展开</span></div>`;
+  cycles.forEach(c=>{
+    const st=statusOf(c),open=ui.open===c.start;
+    const rng=c.end?`${c.start.slice(5)} ~ ${c.end.slice(5)}`:`${c.start.slice(5)} 起`;
+    let det='';
+    if(open){
+      const ot=c.otList.length?`<div class="kv"><span>法定节假日加班</span><span>+${money(c.ot)}</span></div>
+        <div class="chipline">${c.otList.map(o=>`<span class="chip ot">${o.date.slice(5)} ${o.name} ${o.mult}× +${money(o.extra)}</span>`).join('')}</div>`
+        :'<div class="kv"><span>法定节假日加班</span><span>¥0.00</span></div>';
+      det=`<div class="detail">
+        <div class="kv"><span>周期跨度</span><span>${c.start} ~ ${c.end||'进行中'}（${c.calDays} 天）</span></div>
+        <div class="kv"><span>计薪天 / 阿姨休息 / 法定假(带薪)</span><span>${c.workDays} / ${c.restDays} / ${c.holidayRest}</span></div>
+        ${c.restList.length?`<div class="kv"><span>休息日</span><span>${c.restList.map(d=>d.slice(5)).join('、')}</span></div>`:''}
+        <div class="kv"><span>周期工资</span><span>${money(S.salary)}</span></div>
+        ${ot}
+        <div class="kv" style="font-weight:700;border-top:1px solid #f4efe7;margin-top:4px;padding-top:6px"><span>应发合计</span><span>${money(c.total)}</span></div>
+        ${canEdit()?`<div class="row-in"><label>其他调整</label><input type="number" step="0.01" placeholder="奖金 / 扣款，可负数" value="${c.meta.adjust!=null?c.meta.adjust:''}" onchange="setMeta('${c.start}','adjust',this.value)"></div>
+        <div class="row-in"><label>备注</label><input type="text" placeholder="例如：休息日加班另付1倍" value="${c.meta.note?String(c.meta.note).replace(/"/g,'&quot;'):''}" onchange="setMeta('${c.start}','note',this.value)"></div>
+        <div class="actions">
+          <button class="btn ${c.meta.paid?'ghost':'green'}" onclick="togglePaid('${c.start}')">${c.meta.paid?'撤销已发':'标记为已发放'}</button>
+          <button class="btn ghost" onclick="event.stopPropagation();showReceiptFor('${c.start}')">回执图片</button>
+        </div>`:''}
+        ${c.meta.paid?`<div class="note">已于 ${c.meta.paidDate||'—'} 发放 ${money(c.meta.paidAmt||c.total)}</div>`:''}
+      </div>`;
+    }
+    html+=`<div class="cyc" onclick="toggleOpen('${c.start}',event)">
+      <div class="cyc-top">
+        <div class="cyc-idx">第 ${c.idx} 期<small>${rng}</small></div>
+        <span class="badge ${st.c}">${st.t}</span>
+      </div>
+      <div class="cyc-mid">
+        <div class="cyc-date">${c.workDays}/${S.cycleDays} 天 · 休 ${c.restDays} 天${c.ot?' · 加班 +'+money(c.ot):''}<br>${c.payDate?'发薪 '+c.payDate:'未满期'}</div>
+        <div><div class="cyc-amt">${money(c.total)}</div><div class="cyc-sub">${c.meta.paid?'实发':(c.end?'应发':'满期应发')}</div></div>
+      </div>
+      ${det}
+    </div>`;
+  });
+  return html+'</div>';
+}
+
+/* ================= 视图：确认与留痕 ================= */
+function isConfirmed(c){return (S.confirms||[]).some(x=>x.cy===c.start);}
+function viewConfirm(){
+  const {cycles}=build();
+  S.confirms=S.confirms||[];S.logs=S.logs||[];
+  const todo=cycles.filter(c=>c.end&&c.end<=TODAY&&!isConfirmed(c)).slice(-8);
+  const done=S.confirms.slice().sort((a,b)=>String(b.at||'').localeCompare(String(a.at||'')));
+  const banner=canEdit()
+    ? `<div class="nanny-note">切到<b>「阿姨」</b>身份就是给她看的版本：只能查看日历、休息日和每期工资，不能修改。她确认后会自动生成带时间、姓名和手写签名的回执；把回执图片或回执码发回来，粘到下面即可留痕。</div>`
+    : `<div class="nanny-note">你现在是<b>阿姨查看模式</b>：日期和金额都能看，但不能修改。核对无误后点“确认本期工资”，签上名字，再把回执发给雇主。</div>`;
+  const nextC=cycles.find(c=>c.end&&!isConfirmed(c)&&c.end>TODAY);
+  const stepTxt=canEdit()
+    ? ['把链接发给阿姨，她打开后点<b>「我是育儿嫂」</b>（只有第一次要选）',
+       '她底部会看到<b>日历 / 周期 / 确认</b>三个页签，先核对日历上的上班、休息和法定假',
+       '进<b>「确认」</b>页，点该期的「确认本期工资」',
+       '填写姓名，在签名板上手写签名，点「确认无误」',
+       '自动生成带她签名和时间的回执图，她点「保存图片」发给你']
+    : ['打开链接，先点<b>「我是育儿嫂」</b>（只有第一次要选）',
+       '底部有<b>日历 / 周期 / 确认</b>三个页签，先在日历里核对每天的上班、休息和节假日',
+       '进<b>「确认」</b>页，找到到期的那一期，点「确认本期工资」',
+       '填写姓名，在签名板上手写签名，点「确认无误」',
+       '生成带签名和时间的回执图，点「保存图片」，把图片发给雇主'];
+  const guideCard=`<div class="sec"><div class="sec-h"><h2>怎么确认本期工资</h2><span class="hint">${canEdit()?'给阿姨看的':'共 5 步'}</span></div>
+    <div class="card">
+      ${stepTxt.map((t,i)=>`<div style="display:flex;gap:10px;margin:${i?'10px':'0'} 0 0"><span style="flex:0 0 20px;height:20px;border-radius:50%;background:#fdece5;color:#c25a3c;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center">${i+1}</span><span style="font-size:13px;line-height:1.55;color:#5a5048">${t}</span></div>`).join('')}
+      <div class="note" style="margin-top:12px">${nextC?`下一期待确认：第 ${nextC.idx} 期 ${nextC.start} ~ ${nextC.end}，${nextC.end} 满 ${S.cycleDays} 天，<b>满期当天即可确认</b>（还有 ${diffDays(TODAY,nextC.end)} 天）。`:'所有已满期的周期都已确认完。'}</div>
+      ${canEdit()?'':`<div class="note">没有「确认本期工资」按钮，说明那一期还没满 ${S.cycleDays} 天，或者已经确认过了。</div>`}
+    </div></div>`;
+  const todoCard=todo.length?`<div class="sec"><div class="sec-h"><h2>待确认</h2><span class="hint">${todo.length} 期</span></div>
+    ${todo.map(c=>{const st=statusOf(c);return `<div class="card cf">
+      <div class="cf-top"><div><b>第 ${c.idx} 期</b><div class="sub" style="margin:2px 0 0">${c.start} ~ ${c.end} · 发薪 ${c.payDate}</div></div>
+      <div style="text-align:right"><div class="cf-amt">${money(c.total)}</div><span class="badge ${st.c}">待确认</span></div></div>
+      <div class="cf-kv"><span>计薪天数</span><b>${c.workDays} 天</b></div>
+      <div class="cf-kv"><span>休息 / 法定假</span><b>${c.restDays} 天 / ${c.holidayRest} 天</b></div>
+      ${c.ot?`<div class="cf-kv"><span>法定假日加班</span><b>+${money(c.ot)}</b></div>`:''}
+      <div class="cf-kv"><span>应发合计</span><b style="color:#c25a3c">${money(c.total)}</b></div>
+      ${canEdit()?'':`<div class="actions" style="margin-top:10px"><button class="btn primary" onclick="openConfirm('${c.start}')">确认本期工资</button></div>`}
+      ${canEdit()?`<div class="actions" style="margin-top:10px"><button class="btn ghost" onclick="showReceiptFor('${c.start}')">生成回执图片</button></div>`:''}
+    </div>`;}).join('')}</div>`:'';
+  const importCard=canEdit()?`<div class="sec"><div class="sec-h"><h2>导入阿姨回执</h2><span class="hint">留痕</span></div>
+    <div class="card">
+      <textarea class="codebox" id="impCode" placeholder="粘贴以 Conf- 开头的回执码"></textarea>
+      <div class="mini-row"><button class="btn primary" onclick="importReceipt()">导入并留痕</button></div>
+      <div class="mini-row"><button class="btn ghost" onclick="copyText(location.href)">复制页面链接发给阿姨</button></div>
+      <div class="sub" style="margin:8px 0 0">阿姨确认后，在“确认记录”里点“复制回执码”发给你</div>
+    </div></div>`:'';
+  const doneCard=`<div class="sec"><div class="sec-h"><h2>确认记录</h2><span class="hint">${done.length} 条</span></div>
+    ${done.length?done.map(r=>`<div class="card cf">
+      <div class="cf-top"><div><b>第 ${r.idx} 期</b><div class="sub" style="margin:2px 0 0">${r.start} ~ ${r.end||'—'} · 发薪 ${r.pay||'—'}</div></div>
+        <div style="text-align:right"><div class="cf-amt">${money(r.total)}</div><span class="badge ${r.imported?'badge-wait':'badge-ok'}">${r.imported?'导入回执':'已确认'}</span></div></div>
+      <div class="cf-kv"><span>确认人</span><b>${r.name||'—'}</b></div>
+      <div class="cf-kv"><span>确认时间</span><b>${r.at||'—'}</b></div>
+      ${r.sign?`<div style="margin-top:8px"><img src="${r.sign}" alt="签名" style="height:52px;border:1px solid var(--line);border-radius:8px;background:#fff"></div>`:''}
+      <div class="mini-row"><button class="btn ghost" onclick="copyCode('${r.id}')">复制回执码</button><button class="btn ghost" onclick="showReceiptFor('${r.cy}')">回执图片</button></div>
+    </div>`).join(''):'<div class="card"><div class="empty">还没有确认记录</div></div>'}</div>`;
+  const logCard=canEdit()?`<div class="sec"><div class="sec-h"><h2>操作日志</h2><span class="hint">留痕 · ${S.logs.length} 条</span></div>
+    <div class="card">${S.logs.length?S.logs.slice(0,80).map(l=>`<div class="logrow"><span class="logtime">${String(l.at||'').slice(5)}</span><span class="logbody"><b>${l.actor}</b> ${l.action}${l.detail?'<br>'+l.detail:''}</span></div>`).join(''):'<div class="empty">暂无操作记录</div>'}</div>
+    <div class="sub" style="margin:8px 2px 0">每一次改动日期、工资、发放状态都会自动记一条，最多保留 400 条。</div></div>`:'';
+  return banner+guideCard+todoCard+importCard+doneCard+logCard;
+}
+function openConfirm(start){ui.modal='confirm';ui.cfStart=start;ui.receiptImg=null;renderModal();}
+function confirmCycleData(){
+  const {cycles}=build();
+  return cycles.find(c=>c.start===ui.cfStart);
+}
+/* ================= 视图：设置 ================= */
+function viewSettings(){
+  const daily=S.salary/S.cycleDays;
+  return `
+  <div class="sec" style="margin-top:0">
+    <div class="sec-h"><h2>工资与周期</h2></div>
+    <div class="card">
+      <div class="field"><label>上户日期<small>第一期从这天开始算</small></label><input type="date" value="${S.startDate}" onchange="setCfg('startDate',this.value)"></div>
+      <div class="field"><label>合同结束日<small>用于推算后续周期</small></label><input type="date" value="${S.endDate}" onchange="setCfg('endDate',this.value)"></div>
+      <div class="field"><label>每期工资<small>26 天合计</small></label><input type="number" step="100" value="${S.salary}" onchange="setCfg('salary',this.value)"></div>
+      <div class="field"><label>每期工作日<small>满这些天发一次</small></label><input type="number" step="1" value="${S.cycleDays}" onchange="setCfg('cycleDays',this.value)"></div>
+      <div class="field"><label>日工资<small>自动计算</small></label><span class="val">${money(daily)}</span></div>
+      <div class="field"><label>发薪日规则<small>合同写“每月6日发上月”，可按习惯改</small></label>
+        <select onchange="setCfg('payRule',this.value)">
+          <option value="same"${S.payRule==='same'?' selected':''}>满 26 天当天</option>
+          <option value="next"${S.payRule==='next'?' selected':''}>满 26 天次日早上（默认）</option>
+          <option value="m6"${S.payRule==='m6'?' selected':''}>次月 6 日（合同）</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><h2>身份与安全</h2></div>
+    <div class="card">
+      <div class="field"><label>发给阿姨的用法<small>她打开后先选“我是育儿嫂”</small></label><span class="val">只读 + 确认</span></div>
+      <div class="field"><label>阿姨姓名<small>回执上显示，只有你能改</small></label><input type="text" value="${S.nannyName||''}" placeholder="选填，如：王秀兰" onchange="setNannyName(this.value)"></div>
+      <div class="field"><label>切换回雇主密码<small>4 位数字，防误改</small></label><input type="password" inputmode="numeric" maxlength="4" placeholder="当前 7123" onchange="setPin(this.value)"></div>
+      <div class="note">阿姨在自己手机上确认后，回执保存在她那台设备；把回执图片或回执码发回，你在“确认”页导入即完成留痕。</div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><h2>法定节假日</h2><span class="hint">倍数按合同第七条</span></div>
+    <div class="card">
+      ${S.holidays.length?S.holidays.map(h=>`<div class="hol-item"><span>${h.date} · ${h.name}</span><span>${h.mult} 倍 <button class="x" onclick="delHoliday('${h.date}')">✕</button></span></div>`).join(''):'<div class="note">暂无</div>'}
+      <div class="row-in" style="margin-top:10px">
+        <input id="h-date" type="date" style="flex:1.2">
+        <input id="h-name" type="text" placeholder="名称" style="flex:1">
+        <select id="h-mult" style="width:70px;border:1px solid var(--line);border-radius:9px;padding:7px;background:#fdfbf8;font-family:inherit;font-size:12px"><option value="2">2倍</option><option value="3">3倍</option></select>
+        <button class="btn ghost sm" onclick="addHoliday()">添加</button>
+      </div>
+      <div class="note">2027 年日期按合同列明的“当天”设置；若放假安排调整，可删除后重新添加。</div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><h2>计算规则</h2></div>
+    <div class="card rules">
+      <ol>
+        <li><b>周期滚动：</b>从 ${S.startDate} 起，累计 <b>${S.cycleDays} 个上班日</b> 为一期，发 <b>${money(S.salary)}</b>。阿姨休息、法定节假日休息都不计入，周期往后顺延，所以每期起止日期不固定。</li>
+        <li><b>日工资：</b>${money(S.salary)} ÷ ${S.cycleDays} = <b>${money(daily)}</b>。</li>
+        <li><b>休息日：</b>在日历上点一下标为休息，该天不计薪、周期顺延，发薪日与金额自动重算。</li>
+        <li><b>法定节假日：</b>默认按“休”——这天不干活、不计入 26 天，满期与发薪日<b>顺延一天</b>，工资照发不扣。点一下改为“上班”，这天计入 26 天，满期与发薪日<b>提前一天</b>，并自动加发加班费：春节 4 天（除夕、初一至初三）<b>3 倍</b>，即额外 2 倍日工资 ${money(daily*2)}/天；元旦、清明、劳动节 2 天、端午、中秋、国庆 3 天<b>2 倍</b>，即额外 1 倍 ${money(daily)}/天。再点一下点回“休”。</li>
+        <li><b>为什么是“额外”：</b>节假日上班当天也计入 26 天，1 倍工资已含在 ${money(S.salary)} 里，所以只补差额，避免重复支付。</li>
+        <li><b>休息日被叫上班：</b>这天算正常上班日，周期会提前，等效已按日薪补偿；若想按合同再另付 1 倍，在该期“其他调整”填 +${money(daily)}。</li>
+        <li><b>提醒：</b>“导出发薪提醒”会生成日历文件，导入手机日历后每个发薪日前一天自动提醒。</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><h2>数据</h2><span class="hint">仅保存在本机浏览器</span></div>
+    <div class="card">
+      <div class="actions" style="margin-top:0">
+        <button class="btn ghost" onclick="exportJSON()">导出备份</button>
+        <button class="btn ghost" onclick="document.getElementById('imp').click()">导入备份</button>
+      </div>
+      <input id="imp" type="file" accept=".json,application/json" style="display:none" onchange="importJSON(this)">
+      <div class="actions"><button class="btn ghost" style="color:#b4553c" onclick="resetAll()">清空并恢复默认</button></div>
+      <div class="note">换手机或清缓存前先导出备份；导入后会自动重算所有周期。</div>
+    </div>
+  </div>`;
+}
+
+/* ================= 主渲染 ================= */
+function render(){
+  const db=document.getElementById('demoBar');
+  if(db){db.style.display=DEMO?'block':'none';if(DEMO)db.textContent='演示模式 · 今天按 '+TODAY+' 计算，数据单独存放，不影响真实记录';}
+  const {cycles,info,daily}=build();
+  const cur=currentCycle(cycles);
+  const doneCount=cycles.filter(c=>c.end&&c.end<TODAY).length;
+  const paidSum=cycles.filter(c=>c.meta.paid).reduce((s,c)=>s+Number(c.meta.paidAmt||c.total),0);
+  let hero='';
+  if(cur){
+    const st=statusOf(cur);
+    const worked=workDaysSoFar(cur,info);
+    const pct=Math.min(100,Math.round(worked/S.cycleDays*100));
+    let cdText,cdSub;
+    if(cur.payDate){
+      const n=diffDays(TODAY,cur.payDate);
+      if(n>0){cdText=n;cdSub='天后发薪';}
+      else if(n===0){cdText='今天';cdSub='该发工资';}
+      else{cdText=Math.abs(n);cdSub='天前已到发薪日';}
+    }else{cdText='—';cdSub='未满期';}
+    hero=`<div class="hero">
+      <div class="hero-top"><span class="pill">第 ${cur.idx} 期 · ${st.t}</span><span>${cur.start} 起</span></div>
+      <div class="hero-main">
+        <div class="cd"><b>${cdText}</b><span>${cdSub}</span></div>
+        <div class="hero-amt"><span>${cur.end?'本期应发':'满期应发'}</span><b>${money(cur.total)}</b></div>
+      </div>
+      <div class="bar"><i style="width:${pct}%"></i></div>
+      <div class="bar-info"><span>已计 ${worked} / ${S.cycleDays} 天</span><span>${cur.payDate?'预计发薪 '+cur.payDate:'满 '+S.cycleDays+' 天后发薪'}</span></div>
+    </div>`;
+  }
+  const tab=ui.tab==='settings'&&!canEdit()?'calendar':ui.tab;
+  const body=tab==='calendar'?viewCalendar():tab==='cycles'?viewCycles():tab==='confirm'?viewConfirm():viewSettings();
+  document.getElementById('main').innerHTML=hero+body;
+  document.getElementById('hSub').textContent=`${S.startDate} 上户 · ${S.cycleDays} 天 / 期 · ${money(S.salary)}`;
+  document.getElementById('rolebar').innerHTML=`<button class="${canEdit()?'on':''}" onclick="setMode('owner')">雇主</button><button class="${canEdit()?'':'on'}" onclick="setMode('nanny')">阿姨</button>`;
+  document.getElementById('addBtn').style.display=canEdit()?'flex':'none';
+  const gear='<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>';
+  const tabs=[
+    tabBtn('calendar','日历','<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/>'),
+    tabBtn('cycles','周期','<path d="M4 6h16M4 12h16M4 18h10"/>'),
+    tabBtn('confirm','确认','<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.6 2.6L16 9.5"/>')
+  ];
+  if(canEdit())tabs.push(tabBtn('settings','设置',gear));
+  document.getElementById('tabbar').innerHTML=tabs.join('');
+  renderModal();
+  if(!S.roleChosen&&!ui.modal){ui.modal='role';renderModal();}
+}
+function tabBtn(k,label,svg){
+  return `<button class="${ui.tab===k?'on':''}" onclick="setTab('${k}')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${svg}</svg>${label}</button>`;
+}
+function setTab(k){ui.tab=k;window.scrollTo({top:0});render();}
+function moveMonth(n){
+  const [y,m]=ui.month.split('-').map(Number);
+  const d=new Date(y,m-1+n,1);
+  const nm=d.getFullYear()+'-'+pad(d.getMonth()+1);
+  if(nm<S.startDate.slice(0,7)||nm>S.endDate.slice(0,7))return;
+  ui.month=nm;render();
+}
+function onDay(d){
+  if(!guardEdit())return;
+  if(d<S.startDate||d>S.endDate)return;
+  const hm=holMap(),st=dayState(d,hm);
+  if(hm[d]){
+    if(st==='holidayWork')delete S.days[d];
+    else S.days[d]='work';
+  }
+  else S.days[d]=(st==='rest')?'work':'rest';
+  ui.selected=d;save();render();
+  const now=dayState(d,holMap());
+  const LAB={work:'上班',rest:'休息（周期顺延）',holidayRest:'法定假·休（周期顺延一天）',holidayWork:'法定假·上班（计入26天，另加加班费）'};
+  const b=build(),ii=b.info[d]||{},cc=b.cycles[(ii.cycle||1)-1];
+  const done=cc?(cc.end&&cc.end<TODAY?cc.workDays:workDaysSoFar(cc,b.info)):0;
+  toast(`${d.slice(5)} ${LAB[now]}｜已计 ${done}/${S.cycleDays} 天，满期 ${cc&&cc.end?cc.end.slice(5):'—'}，发薪 ${cc&&cc.payDate?cc.payDate.slice(5):'—'}`);
+  logIt('调整日期',`${d} → ${LAB[now]}`);save();
+}
+function toggleOpen(k,e){
+  if(e&&e.target.closest('.detail'))return;
+  ui.open=ui.open===k?null:k;render();
+}
+
+/* ================= 周期数据写入 ================= */
+function setMeta(start,key,val){
+  if(!guardEdit())return;
+  S.meta[start]=S.meta[start]||{};
+  if(key==='adjust')S.meta[start].adjust=val===''?null:Number(val);
+  else S.meta[start][key]=val;
+  logIt('修改期次信息',`${start} ${key} → ${val}`);
+  save();render();
+}
+function togglePaid(start){
+  if(!guardEdit())return;
+  S.meta[start]=S.meta[start]||{};
+  const m=S.meta[start];
+  if(m.paid){m.paid=false;m.paidDate=null;m.paidAmt=null;}
+  else{
+    const {cycles}=build(),c=cycles.find(x=>x.start===start);
+    m.paid=true;m.paidDate=TODAY;m.paidAmt=c?c.total:0;
+  }
+  logIt(m.paid?'标记已发放':'撤销已发放',`第 ${start} 期`);
+  save();render();
+}
+
+/* ================= 设置写入 ================= */
+function setCfg(k,v){
+  if(!guardEdit())return;
+  if(k==='salary'||k==='cycleDays')v=Number(v);
+  if(k==='salary'&&(!v||v<=0))return;
+  if(k==='cycleDays'&&(!v||v<=0))return;
+  if((k==='startDate'||k==='endDate')&&!v)return;
+  S[k]=v;
+  if(k==='startDate')ui.month=v.slice(0,7);
+  logIt('修改设置',`${k} → ${v}`);
+  save();render();
+}
+function addHoliday(){
+  if(!guardEdit())return;
+  const d=document.getElementById('h-date').value;
+  const n=(document.getElementById('h-name').value||'节假日').trim();
+  const m=Number(document.getElementById('h-mult').value);
+  if(!d){toast('请选择日期');return;}
+  if(S.holidays.some(h=>h.date===d)){toast('该日期已存在');return;}
+  S.holidays.push({date:d,name:n,mult:m});
+  S.holidays.sort((a,b)=>a.date.localeCompare(b.date));
+  logIt('添加节假日',`${d} ${n} ${m} 倍`);save();render();toast('已添加');
+}
+function delHoliday(d){
+  if(!guardEdit())return;
+  S.holidays=S.holidays.filter(h=>h.date!==d);
+  if(S.days[d])delete S.days[d];
+  save();render();
+}
+
+/* ================= 休息日弹层 ================= */
+function openRest(){if(!guardEdit())return;ui.modal='rest';renderModal();}
+function closeModal(){ui.modal=null;renderModal();}
+function renderModal(){
+  const el=document.getElementById('modal');
+  if(!ui.modal){el.innerHTML='';return;}
+  if(ui.modal==='role'){el.innerHTML=modalRole();return;}
+  if(ui.modal==='pin'){el.innerHTML=modalPin();return;}
+  if(ui.modal==='confirm'){el.innerHTML=modalConfirm();initSig();return;}
+  if(ui.modal==='saveimg'){el.innerHTML=modalSaveImg();return;}
+  if(ui.modal==='receipt'){el.innerHTML=modalReceipt();return;}
+  const hm=holMap();
+  const recorded=Object.keys(S.days).sort().map(d=>({d,s:dayState(d,hm)})).filter(x=>x.s==='rest'||x.s==='holidayRest');
+  el.innerHTML=`<div class="overlay" onclick="if(event.target===this)closeModal()">
+    <div class="sheet">
+      <div class="sheet-h"><b>记录休息日</b><button onclick="closeModal()">✕</button></div>
+      <div class="sub">阿姨实休（点日历切换）不计入 26 天，会自动顺延发薪日；法定节假日照常带薪计入、不顺延。</div>
+      <div class="row-in">
+        <label>日期</label>
+        <input id="one-date" type="date" value="${ui.selected||TODAY}" min="${S.startDate}" max="${S.endDate}">
+        <button class="btn ghost sm" onclick="setOne('rest')">设为休息</button>
+        <button class="btn ghost sm" onclick="setOne('work')">设为上班</button>
+      </div>
+      <div style="height:14px"></div>
+      <div class="sub" style="margin:0 0 6px">批量补录一段休息（例如连续几天不在家）</div>
+      <div class="row-in">
+        <input type="date" value="${ui.bulkFrom}" min="${S.startDate}" max="${S.endDate}" onchange="ui.bulkFrom=this.value">
+        <span style="color:#a99d8f">至</span>
+        <input type="date" value="${ui.bulkTo}" min="${S.startDate}" max="${S.endDate}" onchange="ui.bulkTo=this.value">
+        <button class="btn ghost sm" onclick="bulkRest()">整段设为休息</button>
+      </div>
+      <div style="height:16px"></div>
+      <div class="sub" style="margin:0 0 6px">已记录的休息日（点 ✕ 取消）</div>
+      <div class="chipline">
+        ${recorded.length?recorded.map(x=>`<span class="chip">${x.d.slice(5)} <b style="cursor:pointer;color:#b06a45" onclick="clearDay('${x.d}')">✕</b></span>`).join(''):'<span class="note">还没有记录</span>'}
+      </div>
+      <div class="actions">
+        <button class="btn primary" onclick="closeModal()">完成</button>
+        ${recorded.length?`<button class="btn ghost" style="color:#b4553c" onclick="clearAllRest()">清空全部休息记录</button>`:''}
+      </div>
+    </div>
+  </div>`;
+}
+function clearAllRest(){
+  if(!guardEdit())return;
+  if(!confirm('清空所有休息记录？清空后周期会按每天上班重算。'))return;
+  S.days={};logIt('清空休息记录','全部休息日已清空');save();render();toast('已清空全部休息记录');
+}
+function setOne(state){
+  if(!guardEdit())return;
+  const d=document.getElementById('one-date').value;
+  if(!d||d<S.startDate||d>S.endDate){toast('日期超出合同范围');return;}
+  S.days[d]=state;ui.selected=d;logIt(state==='rest'?'设为休息':'设为上班',d);save();render();
+  toast(`${d.slice(5)} 已设为${state==='rest'?'休息':'上班'}`);
+}
+function bulkRest(){
+  if(!guardEdit())return;
+  let a=ui.bulkFrom,b=ui.bulkTo;
+  if(!a||!b){toast('请选择起止日期');return;}
+  if(a>b){const t=a;a=b;b=t;}
+  a=a<S.startDate?S.startDate:a;b=b>S.endDate?S.endDate:b;
+  let n=0;
+  for(const d of eachDay(a,b)){if(dayState(d)!=='rest'&&dayState(d)!=='holidayRest'){S.days[d]='rest';n++;}}
+  if(n)logIt('批量设为休息',`${a} ~ ${b}，共 ${n} 天`);
+  save();render();toast(n?`已把 ${n} 天设为休息`:'这段时间已是休息');
+}
+function clearDay(d){if(!guardEdit())return;delete S.days[d];logIt('撤销日期调整',d);save();render();}
+
+/* ================= 导入导出 / 提醒 ================= */
+function download(name,content,type){
+  const blob=new Blob([content],{type:type||'text/plain;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+}
+function exportJSON(){
+  download('育儿嫂工资数据备份.json',JSON.stringify(S,null,2),'application/json');
+  toast('备份已导出');
+}
+function importJSON(inp){
+  if(!guardEdit())return;
+  const f=inp.files&&inp.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{
+    try{
+      const o=JSON.parse(r.result);
+      if(!o||!o.startDate)throw new Error('bad');
+      S=Object.assign(defaults(),o);logIt('导入备份','从本地文件恢复数据');save();render();toast('已导入并重算');
+    }catch(e){toast('文件格式不对');}
+  };
+  r.readAsText(f);
+  inp.value='';
+}
+function resetAll(){
+  if(!guardEdit())return;
+  if(!confirm('确定清空所有记录，恢复默认设置？'))return;
+  S=defaults();logIt('恢复默认','清空全部数据与日志');save();ui.open=null;render();toast('已恢复默认');
+}
+function icsDate(s){return s.replace(/-/g,'');}
+function exportICS(){
+  const {cycles}=build();
+  const list=cycles.filter(c=>c.payDate&&c.payDate>=TODAY);
+  if(!list.length){toast('没有待发的周期');return;}
+  let ics='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//NannyPay//CN\r\nCALSCALE:GREGORIAN\r\nMETHOD:PUBLISH\r\nX-WR-CALNAME:育儿嫂发薪提醒\r\n';
+  list.forEach(c=>{
+    ics+='BEGIN:VEVENT\r\n';
+    ics+='UID:nanny-'+c.start+'@local\r\n';
+    ics+='DTSTAMP:'+icsDate(TODAY)+'T000000Z\r\n';
+    ics+='DTSTART;VALUE=DATE:'+icsDate(c.payDate)+'\r\n';
+    ics+='DTEND;VALUE=DATE:'+icsDate(addDays(c.payDate,1))+'\r\n';
+    ics+='SUMMARY:给阿姨发工资 · 第'+c.idx+'期 '+c.total.toFixed(2)+'元\r\n';
+    ics+='DESCRIPTION:周期 '+c.start+' 至 '+(c.end||'进行中')+'；工作日 '+c.workDays+'/'+S.cycleDays+'；应发 '+c.total.toFixed(2)+'元\r\n';
+    ics+='BEGIN:VALARM\r\nTRIGGER:-P1D\r\nACTION:DISPLAY\r\nDESCRIPTION:明天该给阿姨发工资了\r\nEND:VALARM\r\n';
+    ics+='END:VEVENT\r\n';
+  });
+  ics+='END:VCALENDAR\r\n';
+  download('育儿嫂发薪提醒.ics',ics,'text/calendar;charset=utf-8');
+  toast('已生成 '+list.length+' 个发薪提醒');
+}
+
+/* ================= 确认 / 回执 / 留痕 ================= */
+function modalRole(){
+  return `<div class="overlay">
+    <div class="sheet">
+      <div class="sheet-h"><b>欢迎使用工资管家</b></div>
+      <div class="sub" style="margin:0 0 14px">先确认一下你的身份，界面会按身份调整（雇主可编辑，阿姨只能看和确认）。</div>
+      <button class="btn primary" style="width:100%;margin-bottom:10px" onclick="chooseRole('owner')">我是雇主（管理工资）</button>
+      <button class="btn ghost" style="width:100%" onclick="chooseRole('nanny')">我是育儿嫂（核对并确认）</button>
+      <div class="sub" style="margin-top:14px">身份随时可在右上角切换；从阿姨切回雇主需要 4 位密码（当前 7123，可在设置修改）。</div>
+    </div></div>`;
+}
+function chooseRole(m){
+  S.mode=m;S.roleChosen=true;ui.modal=null;save();render();
+  toast(m==='nanny'?'已进入阿姨查看模式':'已进入雇主模式');
+}
+function modalPin(){
+  return `<div class="overlay" onclick="if(event.target===this){ui.modal=null;renderModal();}">
+    <div class="sheet">
+      <div class="sheet-h"><b>切换到雇主模式</b><button onclick="ui.modal=null;renderModal()">✕</button></div>
+      <div class="sub">请输入 4 位雇主密码（当前 7123）</div>
+      <input id="pinInput" type="password" inputmode="numeric" maxlength="4" style="width:100%;letter-spacing:10px;text-align:center;font-size:22px;border:1px solid var(--line);border-radius:12px;padding:12px;background:#fdfbf8" placeholder="••••">
+      <div class="mini-row"><button class="btn primary" onclick="checkPin()">进入雇主模式</button></div>
+    </div></div>`;
+}
+function checkPin(){
+  const v=(document.getElementById('pinInput').value||'').trim();
+  if(v!==String(S.pin||'7123'))return toast('密码不对');
+  S.mode='owner';S.roleChosen=true;ui.modal=null;save();render();toast('已进入雇主模式');
+}
+function setNannyName(v){
+  if(!guardEdit())return;
+  S.nannyName=String(v||'').trim();save();toast('已保存阿姨姓名');
+}
+function setPin(v){
+  if(!guardEdit())return;
+  const p=String(v||'').trim();
+  if(!/^\d{4}$/.test(p))return toast('请设置 4 位数字密码');
+  S.pin=p;logIt('修改雇主密码','已更新（内容不记录）');save();toast('密码已更新');
+}
+function modalConfirm(){
+  const c=confirmCycleData();
+  if(!c)return '<div class="overlay"><div class="sheet"><div class="empty">数据加载中…</div></div></div>';
+  const adj=c.meta&&c.meta.adjust?Number(c.meta.adjust):0;
+  return `<div class="overlay" onclick="if(event.target===this)closeModal()">
+    <div class="sheet">
+      <div class="sheet-h"><b>确认第 ${c.idx} 期工资</b><button onclick="closeModal()">✕</button></div>
+      <div class="sub">${c.start} ~ ${c.end} · 发薪 ${c.payDate}</div>
+      <div class="cf-kv"><span>计薪天数</span><b>${c.workDays} 天（休息 ${c.restDays} 天 / 法定假 ${c.holidayRest} 天）</b></div>
+      <div class="cf-kv"><span>周期工资</span><b>${money(S.salary)}</b></div>
+      ${c.ot?`<div class="cf-kv"><span>法定假日加班</span><b>+${money(c.ot)}</b></div>`:''}
+      ${adj?`<div class="cf-kv"><span>其他调整</span><b>${money(adj)}</b></div>`:''}
+      <div class="cf-kv" style="border-top:1px solid #f4efe7;margin-top:4px;padding-top:8px"><span>应发合计</span><b style="font-size:17px;color:#c25a3c">${money(c.total)}</b></div>
+      <div class="sub" style="margin:16px 0 0">本人手写签名（签名即视为确认本期天数与金额）</div>
+      <div class="sigbox" id="sigbox"><canvas id="sigcv"></canvas><span class="sighint" id="sighint">在此处签名</span></div>
+      <div class="mini-row"><button class="btn ghost" onclick="resetSig()">重写</button><button class="btn primary" onclick="submitConfirm()">确认无误</button></div>
+      <div class="sub" style="margin-top:10px">确认后会生成带签名与时间的回执，可保存图片或直接发给雇主。</div>
+    </div></div>`;
+}
+function modalSaveImg(){
+  return `<div class="saveview">
+    <div class="saveview-top"><b>保存回执图片</b><button onclick="closeModal()">✕</button></div>
+    <div class="saveview-hint">在图片上<b>长按</b> → 选择「存储到相册 / 保存图片」</div>
+    <div class="saveview-body"><img src="${ui.receiptImg||''}" alt="工资确认回执"></div>
+    <div class="saveview-foot">${ui.receiptName||''}</div>
+  </div>`;
+}
+function modalReceipt(){
+  return `<div class="overlay" onclick="if(event.target===this)closeModal()">
+    <div class="sheet">
+      <div class="sheet-h"><b>回执已生成</b><button onclick="closeModal()">✕</button></div>
+      <div class="sub">${S.mode==='nanny'?(SNAP?'点“保存 / 分享图片”存到相册，再把图片发给雇主。':'点“发给雇主”直接发送，或先“保存图片”再发到微信。'):'点“保存图片”存到手机；没反应就长按图片 → 存储到相册。'}</div>
+      <div class="receipt">${ui.receiptImg?`<img src="${ui.receiptImg}" alt="回执">`:'<div class="empty">正在生成回执图片…</div>'}</div>
+      <div class="mini-row">
+        <button class="btn primary" onclick="saveImg()">保存 / 分享图片</button>
+        ${S.mode==='nanny'&&!SNAP?`<button class="btn ghost" onclick="shareConfirm()">发给雇主</button>`:''}
+        ${ui.receiptId&&S.mode!=='nanny'?`<button class="btn ghost" onclick="copyCode(ui.receiptId)">复制回执码</button>`:''}
+      </div>
+    </div></div>`;
+}
+function initSig(){
+  const box=document.getElementById('sigbox'),cv=document.getElementById('sigcv');
+  if(!box||!cv)return;
+  const r=box.getBoundingClientRect(),dpr=window.devicePixelRatio||1;
+  if(!r.width)return;
+  cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr);
+  const ctx=cv.getContext('2d');ctx.scale(dpr,dpr);
+  ctx.lineWidth=2.6;ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#2b2620';
+  let drawing=false,has=false;const strokes=[];
+  const pos=e=>{const b=cv.getBoundingClientRect();return{x:e.clientX-b.left,y:e.clientY-b.top};};
+  cv.addEventListener('pointerdown',e=>{drawing=true;try{cv.setPointerCapture&&cv.setPointerCapture(e.pointerId);}catch(err){}const p=pos(e);strokes.push([[Math.round(p.x),Math.round(p.y)]]);ctx.beginPath();ctx.moveTo(p.x,p.y);e.preventDefault();});
+  cv.addEventListener('pointermove',e=>{if(!drawing)return;const p=pos(e);if(!strokes.length)strokes.push([]);strokes[strokes.length-1].push([Math.round(p.x),Math.round(p.y)]);ctx.lineTo(p.x,p.y);ctx.stroke();has=true;const h=document.getElementById('sighint');if(h)h.style.display='none';e.preventDefault();});
+  cv.addEventListener('pointerup',()=>{drawing=false;});
+  cv.addEventListener('pointercancel',()=>{drawing=false;});
+  cv._has=()=>has;
+  cv._strokes=()=>({w:Math.round(r.width),h:Math.round(r.height),s:strokes});
+  cv._reset=()=>{ctx.clearRect(0,0,cv.width,cv.height);has=false;strokes.length=0;const h=document.getElementById('sighint');if(h)h.style.display='';};
+}
+function resetSig(){const cv=document.getElementById('sigcv');if(cv&&cv._reset)cv._reset();}
+function submitConfirm(){
+  const c=confirmCycleData();if(!c)return;
+  const name=String(S.nannyName||'').trim();
+  const cv=document.getElementById('sigcv');
+  if(!cv||!cv._has||!cv._has())return toast('请先手写签名');
+  const rec={id:'C'+Date.now().toString(36).toUpperCase(),cy:c.start,idx:c.idx,start:c.start,end:c.end,pay:c.payDate,
+    work:c.workDays,rest:c.restDays,hol:c.holidayRest,ot:c.ot,total:c.total,name,at:nowStamp(),sign:cv.toDataURL('image/png'),sg:cv._strokes(),imported:false};
+  S.nannyName=name;
+  S.confirms=(S.confirms||[]).concat(rec);
+  logIt('确认工资',`第${c.idx}期 ${c.start}~${c.end}，应发 ${money(c.total)}，确认人 ${name}`);
+  save();
+  ui.receiptId=rec.id;ui.receiptImg=null;ui.modal='receipt';
+  render();
+  makeReceipt(rec,url=>{ui.receiptImg=url;renderModal();});
+}
+function showCurrentReceipt(){const c=currentCycle(build().cycles);if(c)showReceiptFor(c.start);}
+function showReceiptFor(start){
+  const c=build().cycles.find(x=>x.start===start);
+  if(!c)return toast('找不到这一期');
+  const doneRec=(S.confirms||[]).find(x=>x.cy===start);
+  const rec=doneRec||{id:'R'+Date.now().toString(36).toUpperCase(),cy:c.start,idx:c.idx,start:c.start,end:c.end,pay:c.payDate,
+    work:c.workDays,rest:c.restDays,hol:c.holidayRest,ot:c.ot,total:c.total,name:S.nannyName||'',at:nowStamp(),sign:'',imported:false};
+  ui.modal='receipt';ui.receiptId=doneRec?doneRec.id:'';ui.receiptImg=null;
+  ui.receiptName='工资回执-第'+c.idx+'期-'+c.start+'.png';
+  renderModal();
+  makeReceipt(rec,url=>{ui.receiptImg=url;renderModal();});
+}
+async function saveImg(){
+  if(!ui.receiptImg)return toast('图片还在生成，请稍候');
+  const name=ui.receiptName||'工资确认回执.png';
+  try{
+    const blob=await (await fetch(ui.receiptImg)).blob();
+    const file=new File([blob],name,{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){
+      await navigator.share({files:[file],title:'工资确认回执'});
+      return;
+    }
+  }catch(e){}
+  ui.modal='saveimg';renderModal();
+}
+function makeReceipt(rec,cb){
+  const W=720,H=650,cv=document.createElement('canvas');cv.width=W;cv.height=H;
+  const x=cv.getContext('2d');
+  const F=(sz,w)=>`${w||400} ${sz}px -apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif`;
+  x.fillStyle='#fff';x.fillRect(0,0,W,H);
+  x.fillStyle='#e8734a';x.fillRect(0,0,W,8);
+  x.fillStyle='#2b2620';x.font=F(26,700);x.fillText('工资确认回执',40,74);
+  x.fillStyle='#8d8378';x.font=F(13);x.fillText('编号 '+rec.id,40,102);
+  x.textAlign='right';x.fillText((rec.sign?'确认时间 ':'生成时间 ')+rec.at,W-40,102);x.textAlign='left';
+  x.strokeStyle='#ece5da';x.lineWidth=1;x.beginPath();x.moveTo(40,126);x.lineTo(W-40,126);x.stroke();
+  const row=(label,value,y,bold)=>{
+    x.fillStyle='#8d8378';x.font=F(15);x.fillText(label,40,y);
+    x.fillStyle=bold?'#c25a3c':'#2b2620';x.font=F(bold?26:17,bold?700:600);
+    x.textAlign='right';x.fillText(value,W-40,y+2);x.textAlign='left';
+  };
+  row('期次','第 '+rec.idx+' 期',172);
+  row('周期',rec.start+' ~ '+rec.end,212);
+  row('发薪日',String(rec.pay||'—'),252);
+  row('计薪天数',rec.work+' 天（休息 '+rec.rest+' / 法定假 '+rec.hol+'）',292);
+  row('周期工资',money(S.salary),332);
+  row('法定假日加班','+'+money(rec.ot||0),372);
+  x.strokeStyle='#ece5da';x.beginPath();x.moveTo(40,398);x.lineTo(W-40,398);x.stroke();
+  row('应发合计',money(rec.total),444,true);
+  x.fillStyle='#8d8378';x.font=F(13);x.fillText(rec.sign?'确认人签字':'确认人签字（阿姨）',40,496);
+  x.strokeStyle='#f0ebe2';x.strokeRect(40,510,240,96);
+  x.fillStyle='#2b2620';x.font=F(17,600);x.fillText(rec.sign?rec.name:(rec.name||''),300,548);
+  x.fillStyle='#8d8378';x.font=F(12);x.fillText(rec.sign?'已核对本期工作天数、休息日与应发金额':'签字即视为认可本期天数与金额',300,574);
+  x.fillStyle='#b3a696';x.font=F(11);
+  x.fillText(rec.sign?'本回执由育儿嫂本人在工资管理页面确认后生成，时间以确认设备为准。':'本回执由雇主生成，请阿姨核对后签字；金额与天数以本单为准。',40,624);
+  if(!rec.sign&&rec.sg&&rec.sg.s&&rec.sg.s.length){
+    const bx=44,by=514,bw=232,bh=88,sg=rec.sg;
+    const sx=bw/(sg.w||1),sy=bh/(sg.h||1);
+    x.save();x.translate(bx,by);x.scale(sx,sy);
+    x.strokeStyle='#2b2620';x.lineWidth=2.6/Math.min(sx,sy);x.lineCap='round';x.lineJoin='round';
+    sg.s.forEach(st=>{if(!st.length)return;x.beginPath();x.moveTo(st[0][0],st[0][1]);for(let i=1;i<st.length;i++)x.lineTo(st[i][0],st[i][1]);x.stroke();});
+    x.restore();cb(cv.toDataURL('image/png'));return;
+  }
+  if(!rec.sign){cb(cv.toDataURL('image/png'));return;}
+  const img=new Image();
+  img.onload=()=>{x.drawImage(img,44,514,232,88);cb(cv.toDataURL('image/png'));};
+  img.onerror=()=>cb(cv.toDataURL('image/png'));
+  img.src=rec.sign;
+}
+function b64e(str){return btoa(unescape(encodeURIComponent(str)));}
+function b64d(str){return decodeURIComponent(escape(atob(str)));}
+function receiptCode(r){
+  return 'Conf-'+b64e(JSON.stringify({v:2,id:r.id,cy:r.cy,idx:r.idx,s:r.start,e:r.end,p:r.pay,w:r.work,h:r.hol,o:r.ot,t:r.total,n:r.name,a:r.at,rest:(r.rest!=null?r.rest:r.restDays),sg:r.sg||null}));
+}
+function copyText(t){
+  const fb=()=>{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('已复制');}catch(e){toast('复制失败，请长按选择');}ta.remove();};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>toast('已复制'),fb);
+  else fb();
+}
+function copyCode(id){
+  const r=(S.confirms||[]).find(x=>x.id===id);
+  if(!r)return toast('找不到这条记录');
+  copyText(receiptCode(r));
+}
+function saveRecap(id){
+  const r=(S.confirms||[]).find(x=>x.id===id);
+  if(!r)return toast('找不到这条记录');
+  makeReceipt(r,url=>{
+    const a=document.createElement('a');a.href=url;a.download='工资确认回执-第'+r.idx+'期-'+r.start+'.png';
+    document.body.appendChild(a);a.click();a.remove();
+    toast('回执图片已保存');
+  });
+}
+function importCode(v,silent){
+  const body=String(v||'').trim().replace(/\s/g,'').replace(/^Conf-/,'');
+  const o=JSON.parse(b64d(body));
+  if(!o.id||o.t==null)throw new Error('bad');
+  S.confirms=S.confirms||[];
+  if(S.confirms.some(x=>x.id===o.id)){if(!silent)toast('这条回执已经导入过了');return null;}
+  const rec={id:o.id,cy:o.cy,idx:o.idx,start:o.s,end:o.e,pay:o.p,work:o.w,rest:(o.rest!=null?o.rest:o.r),hol:o.h,ot:o.o,total:o.t,name:o.n,at:o.a,sign:'',sg:o.sg||null,imported:true};
+  if(rec.sg&&rec.sg.s&&rec.sg.s.length){try{rec.sign=sgToDataURL(rec.sg,300,110);}catch(e){}}
+  S.confirms.push(rec);
+  logIt('收到阿姨确认',`第${o.idx}期 ${o.s}~${o.e}，应发 ${money(o.t)}，确认人 ${o.n}（${o.a}）`);
+  return rec;
+}
+function importReceipt(){
+  const el=document.getElementById('impCode');
+  const v=(el&&el.value||'').trim();
+  if(!v)return toast('请先粘贴回执码');
+  try{
+    const rec=importCode(v);
+    save();render();
+    if(rec){toast('回执已导入并留痕');S.mode='owner';ui.tab='confirm';save();render();openReceiptById(rec.id);}
+  }catch(e){toast('回执码解析失败，请确认完整复制');}
+}
+function openReceiptById(id){
+  const r=(S.confirms||[]).find(x=>x.id===id);if(!r)return;
+  ui.modal='receipt';ui.receiptId=r.id;ui.receiptImg=null;
+  ui.receiptName='工资确认回执-第'+r.idx+'期-'+r.start+'.png';
+  renderModal();
+  makeReceipt(r,url=>{ui.receiptImg=url;renderModal();});
+}
+function sgToDataURL(sg,w,h){
+  const cv=document.createElement('canvas');cv.width=w;cv.height=h;const x=cv.getContext('2d');
+  const sx=w/(sg.w||1),sy=h/(sg.h||1);
+  x.save();x.scale(sx,sy);x.strokeStyle='#2b2620';x.lineWidth=2.6/Math.min(sx,sy);x.lineCap='round';x.lineJoin='round';
+  (sg.s||[]).forEach(st=>{if(!st||!st.length)return;x.beginPath();x.moveTo(st[0][0],st[0][1]);for(let i=1;i<st.length;i++)x.lineTo(st[i][0],st[i][1]);x.stroke();});
+  x.restore();return cv.toDataURL('image/png');
+}
+function shareBase(){return location.href.split('#')[0];}
+function confirmLink(id){
+  const r=(S.confirms||[]).find(x=>x.id===id);if(!r)return '';
+  return shareBase()+'#c='+encodeURIComponent(receiptCode(r));
+}
+function shareConfirm(){
+  const r=(S.confirms||[]).find(x=>x.id===ui.receiptId);
+  if(!r)return toast('请先完成确认');
+  const url=confirmLink(r.id);
+  const text='第 '+r.idx+' 期工资我已确认，应发 '+money(r.total)+'，打开链接查看回执：';
+  if(navigator.share){navigator.share({title:'工资确认回执',text,url}).catch(()=>{copyText(url);toast('已复制链接，粘贴到微信发给雇主');});return;}
+  copyText(url);
+  toast('已复制链接，粘贴到微信发给雇主');
+}
+function handleIncoming(){
+  const h=location.hash||'';
+  if(h.indexOf('#c=')!==0)return null;
+  try{
+    const rec=importCode(decodeURIComponent(h.slice(3)),true);
+    try{history.replaceState(null,'',shareBase());}catch(e){}
+    return rec;
+  }catch(e){return null;}
+}
+/* ================= 启动 ================= */
+(function(){
+  if(SNAP){S.mode='nanny';S.roleChosen=true;return;}
+  const role=QP.get('role')||HP.get('role');
+  if(role==='nanny'||role==='owner'){S.mode=role;S.roleChosen=true;try{save();}catch(e){}}
+})();
+render();
+(function(){
+  const rec=handleIncoming();
+  if(rec){
+    S.mode='owner';S.roleChosen=true;ui.tab='confirm';save();render();
+    toast('已收到阿姨的确认：第 '+rec.idx+' 期');
+    openReceiptById(rec.id);
+  }
+})();
+</script>
+</body>
+</html>
